@@ -31,18 +31,11 @@ export class TransactionStatus extends Model<TransactionStatus> {
       TransactionStatusEnum.PROCESSING,
       TransactionStatusEnum.PAID,
       TransactionStatusEnum.FAILED,
-      TransactionStatusEnum.NEEDS_INTERVENTION
     ],
     defaultValue: TransactionStatusEnum.PENDING,
     allowNull: false,
   })
   status: string;
-
-  @Column({
-    type: DataType.JSONB,
-    allowNull: true
-  })
-  errors: string[]
 
   @BelongsTo(() => Transaction)
   transaction: Transaction;
