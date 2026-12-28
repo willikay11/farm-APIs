@@ -14,6 +14,7 @@ import { TargetModule } from './modules/target/target.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { UserModule } from './modules/user/user.module';
 import { RedisModule } from './modules/redis/redis.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -48,6 +49,7 @@ import { RedisModule } from './modules/redis/redis.module';
     AuthModule,
     UserModule,
     RedisModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],
