@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alerts</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tfm-tokens.css">
+<link rel="stylesheet" href="ds/teafarmmanager/components/bundle.css">
+<script src="ds/teafarmmanager/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:var(--primary)}
+h1,h2{letter-spacing:-0.02em}
+.tfm-list{padding:0 16px;border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-card)}
+.tfm-list>*{border-top:1px solid var(--divider)!important;border-bottom:0!important}
+.tfm-list>:first-child{border-top:0!important}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px 20px 20px; background: var(--surface); color: var(--on-surface); font-family: var(--font-sans); display: flex; flex-direction: column; gap: 16px; overflow: hidden">  <div style="display: flex; align-items: center; gap: 12px; min-height: 48px">
+    <a href="Dashboard.dc.html" aria-label="Back" style="display: inline-flex; width: 48px; height: 48px; flex: none; border-radius: var(--radius-full); align-items: center; justify-content: center; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="flex: 1; min-width: 0"><h1 style="margin: 0; font: 800 24px/30px var(--font-sans)">Alerts</h1><p style="margin: 0; font: 500 14px/20px var(--font-sans); color: var(--on-surface-variant)">4 need you today</p></div>
+    
+  </div>
+
+  <div style="display: flex; gap: 8px"><button type="button" aria-pressed="true" style=" min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--radius-full); background: var(--primary); color: var(--on-primary); font: 700 14px/22px var(--font-sans)">All · 4</button><button type="button" style=" min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--radius-full); background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card); font: 700 14px/22px var(--font-sans)">Act now · 2</button><button type="button" style=" min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--radius-full); background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card); font: 700 14px/22px var(--font-sans)">Watch · 2</button></div>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div class="tfm tfm-alert tfm-alert--danger" role="note"><span class="tfm-alert__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.4v.1"></path></svg></span><div class="tfm-alert__body"><div class="tfm-alert__head"><span class="tfm-alert__title">No weigh sheet photo today</span><span class="tfm-alert__time">19:05</span></div><p class="tfm-alert__text">113.5 kg recorded, but no signed sheet or slip.</p><div class="tfm-alert__actions"><a href="KtdaRecon.dc.html" class="tfm-btn tfm-btn--text" style="display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 800 15px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px">Check against KTDA</a></div></div></div>
+    <div class="tfm tfm-alert tfm-alert--danger" role="note"><span class="tfm-alert__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.4v.1"></path></svg></span><div class="tfm-alert__body"><div class="tfm-alert__head"><span class="tfm-alert__title">Fertilizer above plan: D</span><span class="tfm-alert__time">16:20</span></div><p class="tfm-alert__text">9 bags issued this week, plan was 6. Count the store.</p><div class="tfm-alert__actions"><a href="BlockDetail.dc.html" class="tfm-btn tfm-btn--text" style="display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 800 15px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px">Open block D</a></div></div></div>
+    <div class="tfm tfm-alert tfm-alert--warn" role="note"><span class="tfm-alert__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17.2v.1"></path></svg></span><div class="tfm-alert__body"><div class="tfm-alert__head"><span class="tfm-alert__title">Advance: Ayub, KES 1,500</span><span class="tfm-alert__time">11:30</span></div><p class="tfm-alert__text">Within the 30% cap. Comes off next week's pay.</p><div class="tfm-alert__actions"><a href="AdvanceApproval.dc.html" class="tfm-btn tfm-btn--text" style="display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 800 15px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px">Review request</a></div></div></div>
+    <div class="tfm tfm-alert tfm-alert--warn" role="note"><span class="tfm-alert__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17.2v.1"></path></svg></span><div class="tfm-alert__body"><div class="tfm-alert__head"><span class="tfm-alert__title">Block E: 12 days unplucked</span><span class="tfm-alert__time">07:00</span></div><p class="tfm-alert__text">Send day workers to E1 and E2 tomorrow.</p><div class="tfm-alert__actions"><a href="BlockDetail.dc.html" class="tfm-btn tfm-btn--text" style="display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 800 15px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px">View block</a></div></div></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>

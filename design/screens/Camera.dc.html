@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<title>Piga picha ya risiti</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tfm-tokens.css">
+<link rel="stylesheet" href="ds/teafarmmanager/components/bundle.css">
+<script src="ds/teafarmmanager/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:var(--primary)}
+h1,h2{letter-spacing:-0.02em}
+.tfm-list{padding:0 16px;border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-card)}
+.tfm-list>*{border-top:1px solid var(--divider)!important;border-bottom:0!important}
+.tfm-list>:first-child{border-top:0!important}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; background: #0c0f0d; color: #ffffff; font-family: var(--font-sans); overflow: hidden">
+  <div style="position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: var(--space-4) var(--space-4)">
+    <a href="WeighIn.dc.html" aria-label="Funga" style="display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; color: #ffffff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <span style="font: 700 18px/24px var(--font-sans)">Risiti ya kituo</span>
+    <span style="width: 48px"></span>
+  </div>
+  <div style="position: absolute; left: 56px; right: 56px; top: 150px; height: 440px; border-radius: var(--radius-md); background: #f3efe6; transform: rotate(-3deg); box-shadow: 0 0 0 9999px rgba(0,0,0,0.35)">
+    <div style="padding: var(--space-6) var(--space-4); display: flex; flex-direction: column; gap: 14px">
+      <div style="height: 12px; width: 60%; border-radius: 6px; background: #c9c3b6"></div>
+      <div style="height: 10px; width: 80%; border-radius: 5px; background: #d9d3c6"></div>
+      <div style="height: 10px; width: 70%; border-radius: 5px; background: #d9d3c6"></div>
+      <div style="height: 10px; width: 85%; border-radius: 5px; background: #d9d3c6"></div>
+      <div style="height: 10px; width: 50%; border-radius: 5px; background: #d9d3c6"></div>
+      <div style="height: 10px; width: 75%; border-radius: 5px; background: #d9d3c6"></div>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; left: 40px; right: 40px; top: 136px; height: 470px; border-radius: var(--radius-lg); box-sizing: border-box; border: 3px solid var(--accent)"></div>
+  <p style="position: absolute; left: 0; right: 0; top: 622px; margin: 0; text-align: center; font: 400 18px/26px var(--font-sans)">Weka risiti ndani ya fremu</p>
+  <div style="position: absolute; left: 0; right: 0; bottom: 48px; display: flex; justify-content: center">
+    <a href="WeighIn.dc.html" aria-label="Piga picha" style="display: block; box-sizing: border-box; width: 80px; height: 80px; border-radius: var(--radius-full); border: 4px solid #ffffff; padding: 6px"><span style="display: block; width: 100%; height: 100%; border-radius: var(--radius-full); background: #ffffff"></span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>

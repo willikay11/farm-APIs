@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plucking plan</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tfm-tokens.css">
+<link rel="stylesheet" href="ds/teafarmmanager/components/bundle.css">
+<script src="ds/teafarmmanager/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:var(--primary)}
+h1,h2{letter-spacing:-0.02em}
+.tfm-list{padding:0 16px;border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-card)}
+.tfm-list>*{border-top:1px solid var(--divider)!important;border-bottom:0!important}
+.tfm-list>:first-child{border-top:0!important}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px 20px 20px; background: var(--surface); color: var(--on-surface); font-family: var(--font-sans); display: flex; flex-direction: column; gap: 12px; overflow: hidden">  <div style="display: flex; align-items: center; gap: 12px; min-height: 48px">
+    <a href="Dashboard.dc.html" aria-label="Back" style="display: inline-flex; width: 48px; height: 48px; flex: none; border-radius: var(--radius-full); align-items: center; justify-content: center; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="flex: 1; min-width: 0"><h1 style="margin: 0; font: 800 24px/30px var(--font-sans)">Plucking plan</h1><p style="margin: 0; font: 500 14px/20px var(--font-sans); color: var(--on-surface-variant)">When each section is next due</p></div>
+    
+  </div>
+
+  <div style="display: flex; gap: 8px"><button type="button" onClick="{{v0}}" aria-pressed="{{v0on}}" style="flex: 1; min-height: 44px; border: 0; border-radius: var(--radius-full); background: {{v0bg}}; color: {{v0fg}}; box-shadow: {{v0sh}}; font: 700 14px/20px var(--font-sans)">This week</button><button type="button" onClick="{{v1}}" aria-pressed="{{v1on}}" style="flex: 1; min-height: 44px; border: 0; border-radius: var(--radius-full); background: {{v1bg}}; color: {{v1fg}}; box-shadow: {{v1sh}}; font: 700 14px/20px var(--font-sans)">Next 2 weeks</button></div>
+  <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--radius-lg); background: var(--hero); color: var(--on-hero)"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font: 600 14px/20px var(--font-sans); color: var(--on-hero-muted)">{{span}}</span><span style="font: 600 14px/20px var(--font-sans); color: var(--on-hero-muted)">{{rounds}} rounds</span></div>
+    <div><span class="tfm-num" style="font: 800 44px/48px var(--font-sans)">≈ {{kg}}</span><span style="font: 700 18px/24px var(--font-sans); color: var(--on-hero-muted)"> kg expected</span></div>
+    <div style="font: 600 13px/18px var(--font-sans); color: var(--on-hero-muted)">E1 and E2 are late: pluck them today</div></div>
+  <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 10px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow-card)">
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px"><span style="text-align: center; font: 700 11px/14px var(--font-sans); color: var(--on-surface-variant)">M</span><span style="text-align: center; font: 700 11px/14px var(--font-sans); color: var(--on-surface-variant)">T</span><span style="text-align: center; font: 700 11px/14px var(--font-sans); color: var(--on-surface-variant)">W</span><span style="text-align: center; font: 700 11px/14px var(--font-sans); color: var(--on-surface-variant)">T</span><span style="text-align: center; font: 700 11px/14px var(--font-sans); color: var(--on-surface-variant)">F</span><span style="text-align: center; font: 700 11px/14px var(--font-sans); color: var(--on-surface-variant)">S</span><span style="text-align: center; font: 700 11px/14px var(--font-sans); color: var(--on-surface-variant)">S</span></div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{ w1 }}" as="c" hint-placeholder-count="7">
+          <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" aria-label="{{ c.label }}" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 92px; padding: 6px 0; border: 0; border-radius: 14px; background: {{ c.bg }}; box-shadow: {{ c.ring }}; color: var(--on-surface); font-family: var(--font-sans)">
+            <span class="tfm-num" style="font: 800 14px/18px var(--font-sans); color: {{ c.numColor }}">{{ c.date }}</span>
+            <sc-for list="{{ c.chips }}" as="k" hint-placeholder-count="1"><span style="display: block; width: 36px; padding: 2px 0; border-radius: 6px; background: var(--{{ k.tone }}-container); color: var(--on-{{ k.tone }}-container); font: 800 10px/14px var(--font-sans); text-align: center">{{ k.s }}</span></sc-for>
+          </button>
+        </sc-for>
+    </div>
+    <sc-if value="{{two}}" hint-placeholder-val="{{false}}">
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{ w2 }}" as="c" hint-placeholder-count="7">
+          <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" aria-label="{{ c.label }}" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 92px; padding: 6px 0; border: 0; border-radius: 14px; background: {{ c.bg }}; box-shadow: {{ c.ring }}; color: var(--on-surface); font-family: var(--font-sans)">
+            <span class="tfm-num" style="font: 800 14px/18px var(--font-sans); color: {{ c.numColor }}">{{ c.date }}</span>
+            <sc-for list="{{ c.chips }}" as="k" hint-placeholder-count="1"><span style="display: block; width: 36px; padding: 2px 0; border-radius: 6px; background: var(--{{ k.tone }}-container); color: var(--on-{{ k.tone }}-container); font: 800 10px/14px var(--font-sans); text-align: center">{{ k.s }}</span></sc-for>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px"><h2 style="margin: 0; font: 800 16px/22px var(--font-sans)">{{dayLong}}</h2><span class="tfm-num" style="font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant)">{{dayKg}}</span></div>
+  <div class="tfm-list" style="display: flex; flex-direction: column">
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+      <a href="BlockDetail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 56px; color: var(--on-surface); text-decoration: none; border-top: 1px solid var(--divider)">
+        <span style="display: inline-flex; width: 44px; height: 36px; flex: none; border-radius: 12px; align-items: center; justify-content: center; background: var(--{{it.tone}}-container); color: var(--on-{{it.tone}}-container); font: 800 14px/1 var(--font-sans)">{{it.s}}</span>
+        <span style="flex: 1; min-width: 0"><span style="display: block; font: 700 15px/20px var(--font-sans)">{{it.who}}</span><span style="display: block; font: 500 12px/16px var(--font-sans); color: var(--on-surface-variant)">{{it.note}}</span></span>
+        <span class="tfm-num" style="font: 800 15px/20px var(--font-sans)">≈ {{it.kg}} kg</span>
+      </a>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="min-height: 52px; display: flex; align-items: center; font: 600 14px/20px var(--font-sans); color: var(--on-surface-variant)">Nothing due. A day for weeding or pruning.</div></sc-if>
+  </div>
+  <p style="margin: 0; font: 500 12px/17px var(--font-sans); color: var(--on-surface-variant)">Round lengths come from your 2025/26 records (A and E about 10 days, B and C 9, D 6). Each new plucking you record moves the next date.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { two: false, day: 0 }; }
+  renderVals() {
+    var D = {"days": [[{"s": "E1", "who": "Anthony", "kg": 122, "late": 2, "rnd": 10}, {"s": "E2", "who": "Anthony", "kg": 122, "late": 1, "rnd": 10}], [{"s": "A2", "who": "Ayub", "kg": 185, "late": 0, "rnd": 10}, {"s": "D1", "who": "Simon", "kg": 128, "late": 0, "rnd": 6}], [{"s": "C1", "who": "Mama Stacy", "kg": 86, "late": 0, "rnd": 9}], [], [{"s": "A1", "who": "Stella &amp; Isaac", "kg": 185, "late": 0, "rnd": 10}], [{"s": "B1", "who": "Day workers", "kg": 96, "late": 0, "rnd": 9}], [], [{"s": "D1", "who": "Simon", "kg": 128, "late": 0, "rnd": 6}], [], [], [{"s": "E1", "who": "Anthony", "kg": 122, "late": 0, "rnd": 10}, {"s": "E2", "who": "Anthony", "kg": 122, "late": 0, "rnd": 10}], [{"s": "A2", "who": "Ayub", "kg": 185, "late": 0, "rnd": 10}, {"s": "C1", "who": "Mama Stacy", "kg": 86, "late": 0, "rnd": 9}], [], [{"s": "D1", "who": "Simon", "kg": 128, "late": 0, "rnd": 6}]], "dates": ["28", "29", "30", "31", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "long": ["Mon 28 Dec", "Tue 29 Dec", "Wed 30 Dec", "Thu 31 Dec", "Fri 1 Jan", "Sat 2 Jan", "Sun 3 Jan", "Mon 4 Jan", "Tue 5 Jan", "Wed 6 Jan", "Thu 7 Jan", "Fri 8 Jan", "Sat 9 Jan", "Sun 10 Jan"]}, st = this.state;
+    var tone = (x) => x.late > 0 ? 'danger' : 'ok';
+    var cell = (i) => {
+      var list = D.days[i], on = st.day === i;
+      var chips = list.slice(0, 3).map((x) => ({ s: x.s, tone: x.late > 0 ? 'danger' : (i === 0 ? 'warn' : 'ok') }));
+      if (list.length > 3) chips[2] = { s: '+' + (list.length - 2), tone: 'ok' };
+      return { date: D.dates[i], chips: chips, on: on ? 'true' : 'false', label: D.long[i] + ', ' + list.length + ' due',
+        bg: on ? 'var(--primary-container)' : 'transparent', ring: on ? 'inset 0 0 0 2px var(--primary)' : 'none',
+        numColor: i === 0 ? 'var(--primary)' : 'var(--on-surface)', pick: () => this.setState({ day: i }) };
+    };
+    var n = st.two ? 14 : 7, rounds = 0, kg = 0;
+    for (var i = 0; i < n; i++) D.days[i].forEach((x) => { rounds++; kg += x.kg; });
+    var day = Math.min(st.day, n - 1), list = D.days[day];
+    var out = { two: st.two, w1: [0, 1, 2, 3, 4, 5, 6].map(cell), w2: [7, 8, 9, 10, 11, 12, 13].map(cell),
+      span: st.two ? 'Next 14 days' : 'This week', rounds: rounds, kg: kg.toLocaleString('en-US'),
+      dayLong: D.long[day] + (day === 0 ? ' · today' : ''), dayKg: list.length ? '≈ ' + list.reduce((a, x) => a + x.kg, 0) + ' kg' : '',
+      empty: list.length === 0,
+      items: list.map((x) => ({ s: x.s, who: x.who.replace('&amp;', '&'), kg: x.kg, tone: tone(x),
+        note: x.late > 0 ? x.late + (x.late === 1 ? ' day late' : ' days late') + ' · every ' + x.rnd + ' days' : 'Every ' + x.rnd + ' days' })) };
+    [0, 1].forEach((k) => { var on = (k === 1) === st.two; out['v' + k] = () => this.setState({ two: k === 1, day: k === 1 ? st.day : Math.min(st.day, 6) }); out['v' + k + 'on'] = on ? 'true' : 'false'; out['v' + k + 'bg'] = on ? 'var(--primary)' : 'var(--card)'; out['v' + k + 'fg'] = on ? 'var(--on-primary)' : 'var(--on-surface)'; out['v' + k + 'sh'] = on ? 'none' : 'var(--shadow-card)'; });
+    return out;
+  }
+}
+</script>
+</body>
+</html>

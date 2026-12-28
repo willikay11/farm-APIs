@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a block</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tfm-tokens.css">
+<link rel="stylesheet" href="ds/teafarmmanager/components/bundle.css">
+<script src="ds/teafarmmanager/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:var(--primary)}
+h1,h2{letter-spacing:-0.02em}
+.tfm-list{padding:0 16px;border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-card)}
+.tfm-list>*{border-top:1px solid var(--divider)!important;border-bottom:0!important}
+.tfm-list>:first-child{border-top:0!important}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px 20px 20px; background: var(--surface); color: var(--on-surface); font-family: var(--font-sans); display: flex; flex-direction: column; gap: 12px; overflow: hidden">  <div style="display: flex; align-items: center; gap: 12px; min-height: 48px">
+    <a href="BlocksList.dc.html" aria-label="Back" style="display: inline-flex; width: 48px; height: 48px; flex: none; border-radius: var(--radius-full); align-items: center; justify-content: center; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="flex: 1; min-width: 0"><h1 style="margin: 0; font: 800 24px/30px var(--font-sans)">Add a block</h1></div>
+    
+  </div>
+
+  <div style="display: flex; gap: 10px">
+    <div style="display: flex; flex: none; width: 96px"><label style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant)">Name<span style="display: flex; align-items: center; gap: 6px"><input type="text" inputmode="text" placeholder="F" value="{{name}}" onChange="{{set_name}}" class="tfm-num" style="flex: 1; min-width: 0; min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--outline); background: var(--card); color: var(--on-surface); font: 700 16px/22px var(--font-sans)"></span></label></div>
+    <div style="display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant)">Crop</span><div style="display: flex; gap: 8px"><button type="button" onClick="{{c0}}" aria-pressed="{{c0on}}" style="flex: 1; min-height: 50px; border: 0; border-radius: var(--radius-full); background: {{c0bg}}; color: {{c0fg}}; box-shadow: {{c0sh}}; font: 700 14px/20px var(--font-sans)">Tea</button><button type="button" onClick="{{c1}}" aria-pressed="{{c1on}}" style="flex: 1; min-height: 50px; border: 0; border-radius: var(--radius-full); background: {{c1bg}}; color: {{c1fg}}; box-shadow: {{c1sh}}; font: 700 14px/20px var(--font-sans)">Herbs</button><button type="button" onClick="{{c2}}" aria-pressed="{{c2on}}" style="flex: 1; min-height: 50px; border: 0; border-radius: var(--radius-full); background: {{c2bg}}; color: {{c2fg}}; box-shadow: {{c2sh}}; font: 700 14px/20px var(--font-sans)">Other</button></div></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant)">Land</span><div style="display: flex; gap: 8px"><button type="button" onClick="{{o0}}" aria-pressed="{{o0on}}" style="flex: 1; min-height: 44px; border: 0; border-radius: var(--radius-full); background: {{o0bg}}; color: {{o0fg}}; box-shadow: {{o0sh}}; font: 700 14px/20px var(--font-sans)">Owned</button><button type="button" onClick="{{o1}}" aria-pressed="{{o1on}}" style="flex: 1; min-height: 44px; border: 0; border-radius: var(--radius-full); background: {{o1bg}}; color: {{o1fg}}; box-shadow: {{o1sh}}; font: 700 14px/20px var(--font-sans)">Leased</button></div></div>
+  <sc-if value="{{leased}}" hint-placeholder-val="{{true}}">
+    <div style="display: flex; gap: 10px"><label style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant)">Rent per year (KES)<span style="display: flex; align-items: center; gap: 6px"><input type="text" inputmode="numeric" placeholder="0" value="{{rent}}" onChange="{{set_rent}}" class="tfm-num" style="flex: 1; min-width: 0; min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--outline); background: var(--card); color: var(--on-surface); font: 700 16px/22px var(--font-sans)"></span></label><label style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant)">Lease ends<span style="display: flex; align-items: center; gap: 6px"><input type="text" inputmode="text" placeholder="Jun 2029" value="{{ends}}" onChange="{{set_ends}}" class="tfm-num" style="flex: 1; min-width: 0; min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--outline); background: var(--card); color: var(--on-surface); font: 700 16px/22px var(--font-sans)"></span></label></div>
+  </sc-if>
+  <div style="display: flex; align-items: flex-end; gap: 10px">
+    <label style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant)">Size<span style="display: flex; align-items: center; gap: 6px"><input type="text" inputmode="decimal" placeholder="0.0" value="{{acres}}" onChange="{{set_acres}}" class="tfm-num" style="flex: 1; min-width: 0; min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--outline); background: var(--card); color: var(--on-surface); font: 700 16px/22px var(--font-sans)"><span style="font: 700 13px/1 var(--font-sans); color: var(--on-surface-variant)">acres</span></span></label>
+    <button type="button" style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 50px; padding: 0 14px; border: 0; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); font: 800 14px/18px var(--font-sans)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Walk the edge</button>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 16px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow-card)">
+    <span><span style="display: block; font: 700 15px/20px var(--font-sans)">Sections</span><span class="tfm-num" style="display: block; font: 600 12px/16px var(--font-sans); color: var(--on-surface-variant)">{{secNames}}</span></span>
+    <span style="display: flex; align-items: center; gap: 12px"><button type="button" onClick="{{less}}" aria-label="Fewer sections" style="width: 44px; height: 44px; border: 0; border-radius: var(--radius-full); font: 700 22px/1 var(--font-sans); background: var(--surface); color: var(--on-surface)">−</button><span class="tfm-num" style="min-width: 20px; text-align: center; font: 800 22px/1 var(--font-sans)">{{n}}</span><button type="button" onClick="{{more}}" aria-label="More sections" style="width: 44px; height: 44px; border: 0; border-radius: var(--radius-full); font: 700 22px/1 var(--font-sans); background: var(--primary); color: var(--on-primary)">+</button></span>
+  </div>
+  <sc-if value="{{isTea}}" hint-placeholder-val="{{true}}">
+    <div style="display: flex; gap: 10px"><label style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant)">Plucking round<span style="display: flex; align-items: center; gap: 6px"><input type="text" inputmode="numeric" placeholder="10" value="{{round}}" onChange="{{set_round}}" class="tfm-num" style="flex: 1; min-width: 0; min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--outline); background: var(--card); color: var(--on-surface); font: 700 16px/22px var(--font-sans)"><span style="font: 700 13px/1 var(--font-sans); color: var(--on-surface-variant)">days</span></span></label><label style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant)">Kg per acre a year<span style="display: flex; align-items: center; gap: 6px"><input type="text" inputmode="numeric" placeholder="5,700" value="{{yield}}" onChange="{{set_yield}}" class="tfm-num" style="flex: 1; min-width: 0; min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--outline); background: var(--card); color: var(--on-surface); font: 700 16px/22px var(--font-sans)"></span></label></div>
+  </sc-if>
+  <p style="margin: 0; font: 500 12px/17px var(--font-sans); color: var(--on-surface-variant)">Assign who owns each section from their worker profile. The plucking plan learns the real round after a few pluckings.</p>
+  <div style="margin-top: auto"><a href="BlocksList.dc.html" class="tfm tfm-btn tfm-btn--owner tfm-btn--filled tfm-btn--block" style="box-sizing: border-box; text-decoration: none"><svg class="tfm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{saveLabel}}</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { c: 0, o: 1, name: 'F', rent: '', ends: '', acres: '', n: 2, round: '10', yield: '5700' }; }
+  renderVals() {
+    var s = this.state, on = { bg: 'var(--primary)', fg: 'var(--on-primary)', sh: 'none' }, off = { bg: 'var(--card)', fg: 'var(--on-surface)', sh: 'var(--shadow-card)' };
+    var nm = (s.name || '?').toUpperCase(), secs = [];
+    for (var i = 1; i <= s.n; i++) secs.push(nm + i);
+    var out = { name: s.name, rent: s.rent, ends: s.ends, acres: s.acres, round: s.round, yield: s.yield, n: s.n,
+      leased: s.o === 1, isTea: s.c === 0, secNames: secs.join(', '),
+      less: () => this.setState({ n: Math.max(1, s.n - 1) }), more: () => this.setState({ n: Math.min(6, s.n + 1) }),
+      saveLabel: 'Save block ' + nm };
+    ['name', 'rent', 'ends', 'acres', 'round', 'yield'].forEach((k) => { out['set_' + k] = (e) => { var p = {}; p[k] = k === 'name' ? e.target.value.slice(0, 2) : e.target.value; this.setState(p); }; });
+    [['c', 3], ['o', 2]].forEach((g) => { for (var i = 0; i < g[1]; i++) { var k = g[0], c = s[k] === i ? on : off; ((j, kk) => { out[kk + j] = () => { var p = {}; p[kk] = j; this.setState(p); }; })(i, k); out[k + i + 'on'] = s[k] === i ? 'true' : 'false'; out[k + i + 'bg'] = c.bg; out[k + i + 'fg'] = c.fg; out[k + i + 'sh'] = c.sh; } });
+    return out;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+/* Tea Farm Manager components. Needs tokens.css and the Manrope font. */
+.tfm, .tfm * { box-sizing: border-box; }
+.tfm { font-family: var(--font-sans), Manrope, Roboto, system-ui, sans-serif; color: var(--on-surface); }
+.tfm-num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.tfm-icon { width: 1.25em; height: 1.25em; flex: none; display: inline-block; vertical-align: middle; }
+
+.tfm-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; padding: var(--space-4); background: var(--surface); }
+.tfm-stack { display: flex; flex-direction: column; gap: 12px; padding: var(--space-4); background: var(--surface); }
+
+/* Button */
+.tfm-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); border: 0; border-radius: var(--radius-full); font-family: var(--font-sans), Manrope, Roboto, system-ui, sans-serif; font-weight: 800; cursor: pointer; padding: 0 var(--space-6); background: transparent; color: var(--primary); }
+.tfm-btn--field { min-height: var(--touch-field); font-size: 18px; line-height: 24px; padding: 0 var(--space-8); }
+.tfm-btn--owner { min-height: 52px; font-size: 15px; line-height: 20px; }
+.tfm-btn--block { width: 100%; }
+.tfm-btn--filled { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-button); }
+.tfm-btn--tonal { background: var(--primary-container); color: var(--on-primary-container); }
+.tfm-btn--outlined { background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card); }
+.tfm-btn--text { padding-left: 0; padding-right: 0; justify-content: flex-start; }
+.tfm-btn:disabled { background: var(--card); color: var(--on-surface-variant); box-shadow: none; opacity: .7; cursor: not-allowed; }
+.tfm-btn:focus-visible, .tfm-key:focus-visible, .tfm-worker:focus-visible { outline: 3px solid var(--tertiary); outline-offset: 2px; }
+
+/* StatusPill: soft tinted chips */
+.tfm-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px 0 10px; border-radius: var(--radius-full); font-size: 13px; line-height: 18px; font-weight: 700; }
+.tfm-pill--ok { background: var(--ok-container); color: var(--on-ok-container); }
+.tfm-pill--warn { background: var(--warn-container); color: var(--on-warn-container); }
+.tfm-pill--danger { background: var(--danger-container); color: var(--on-danger-container); }
+.tfm-pill--info { background: var(--primary-container); color: var(--on-primary-container); }
+
+/* SyncBadge: one soft chip */
+.tfm-sync { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; border-radius: var(--radius-full); font-size: 13px; line-height: 18px; font-weight: 700; }
+.tfm-sync__dot { display: inline-flex; align-items: center; justify-content: center; }
+.tfm-sync--synced { background: var(--ok-container); color: var(--on-ok-container); }
+.tfm-sync--pending { background: var(--warn-container); color: var(--on-warn-container); }
+.tfm-sync--offline { background: var(--danger-container); color: var(--on-danger-container); }
+.tfm-sync__time { opacity: .85; font-weight: 600; }
+
+/* WorkerCard */
+.tfm-worker { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 10px 14px 10px 10px; border: 0; border-radius: 22px; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card); text-align: left; font-family: var(--font-sans), Manrope, Roboto, system-ui, sans-serif; cursor: pointer; }
+.tfm-worker--selected { background: var(--primary-container); color: var(--on-primary-container); box-shadow: 0 0 0 2px var(--primary); }
+.tfm-worker__photo { width: 56px; height: 56px; border-radius: 18px; flex: none; object-fit: cover; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; }
+.tfm-worker__body { flex: 1; min-width: 0; }
+.tfm-worker__name { font-size: 18px; line-height: 24px; font-weight: 700; }
+.tfm-worker__meta { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--on-surface-variant); }
+.tfm-worker--selected .tfm-worker__meta { color: var(--on-primary-container); }
+.tfm-worker__kg { padding: 8px 12px; border-radius: var(--radius-full); background: var(--ok-container); color: var(--on-ok-container); font-size: 15px; line-height: 1; font-weight: 800; white-space: nowrap; }
+.tfm-worker__check { width: 28px; height: 28px; color: var(--primary); }
+
+/* NumberPad: big digits, quiet keys */
+.tfm-pad { display: flex; flex-direction: column; gap: var(--space-4); width: 100%; max-width: 400px; }
+.tfm-pad__label { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--on-surface-variant); text-align: center; }
+.tfm-pad__display { display: flex; align-items: baseline; justify-content: center; gap: 6px; min-height: 88px; }
+.tfm-pad__value { font-size: 72px; line-height: 80px; font-weight: 800; letter-spacing: -0.04em; }
+.tfm-pad__value--empty { color: var(--on-surface-variant); }
+.tfm-pad__unit { font-size: 22px; line-height: 28px; font-weight: 700; color: var(--on-surface-variant); }
+.tfm-pad__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.tfm-key { min-height: var(--touch-field); border: 0; border-radius: 22px; background: transparent; color: var(--on-surface); font-family: var(--font-sans), Manrope, Roboto, system-ui, sans-serif; font-size: 30px; line-height: 36px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.tfm-key:active { background: var(--primary-container); }
+
+/* StatCard */
+.tfm-stat { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow-card); min-width: 200px; }
+.tfm-stat__label { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--on-surface-variant); }
+.tfm-stat__value { display: flex; align-items: baseline; gap: 6px; }
+.tfm-stat__num { font-size: 44px; line-height: 48px; font-weight: 800; color: var(--on-surface); }
+.tfm-stat__unit { font-size: 17px; line-height: 22px; font-weight: 700; color: var(--on-surface-variant); }
+.tfm-stat__note { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
+
+/* AlertCard: soft tinted by tone */
+.tfm-alert { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 22px; max-width: 520px; }
+.tfm-alert--ok { background: var(--ok-container); color: var(--on-ok-container); }
+.tfm-alert--warn { background: var(--warn-container); color: var(--on-warn-container); }
+.tfm-alert--danger { background: var(--danger-container); color: var(--on-danger-container); }
+.tfm-alert--info { background: var(--primary-container); color: var(--on-primary-container); }
+.tfm-alert__icon { width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.tfm-alert__body { flex: 1; min-width: 0; }
+.tfm-alert__head { display: flex; justify-content: space-between; gap: var(--space-2); align-items: baseline; }
+.tfm-alert__title { font-size: 16px; line-height: 22px; font-weight: 800; }
+.tfm-alert__time { font-size: 13px; line-height: 18px; font-weight: 600; opacity: .85; white-space: nowrap; }
+.tfm-alert__text { margin: 4px 0 0; font-size: 14px; line-height: 20px; font-weight: 500; }
+.tfm-alert__actions { margin-top: 6px; }
+.tfm-alert__actions .tfm-btn { color: inherit; min-height: 36px; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tfm-btn, .tfm-key, .tfm-worker { transition: filter 120ms ease, background-color 120ms ease; }
+}
+.tfm-btn:active, .tfm-worker:active { filter: brightness(0.94); }

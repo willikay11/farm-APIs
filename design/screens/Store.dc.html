@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<title>Stoo ya mbolea</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tfm-tokens.css">
+<link rel="stylesheet" href="ds/teafarmmanager/components/bundle.css">
+<script src="ds/teafarmmanager/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:var(--primary)}
+h1,h2{letter-spacing:-0.02em}
+.tfm-list{padding:0 16px;border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-card)}
+.tfm-list>*{border-top:1px solid var(--divider)!important;border-bottom:0!important}
+.tfm-list>:first-child{border-top:0!important}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px 20px 100px; background: var(--surface); color: var(--on-surface); font-family: var(--font-sans); display: flex; flex-direction: column; gap: 16px; overflow: hidden">  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px">
+    <div style="display: flex; align-items: center; gap: 12px; min-width: 0"><div><h1 style="margin: 0; font: 800 26px/32px var(--font-sans)">Stoo ya mbolea</h1></div></div>
+    
+  </div>
+
+  <a href="StockCount.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-radius: var(--radius-lg); background: var(--hero); color: var(--on-hero); text-decoration: none">
+    <div><div style="font: 600 14px/20px var(--font-sans); color: var(--on-hero-muted)">Mifuko stoo</div><span class="tfm-num" style="font: 800 52px/56px var(--font-sans)">15</span></div>
+    <span style="padding: 8px 12px; border-radius: 16px; background: var(--hero-chip); font: 700 13px/18px var(--font-sans); text-align: right">Imehesabiwa<br>Ijumaa 25 Des</span>
+  </a>
+  <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font: 800 17px/24px var(--font-sans)">Toa mbolea</h2></div>
+  <div style="display: flex; flex-direction: column; gap: 8px"><span style="font: 700 14px/20px var(--font-sans); color: var(--on-surface-variant)">Kitalu</span><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px"><button type="button" style=" min-height: 52px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card); font: 700 18px/22px var(--font-sans)">A</button><button type="button" style=" min-height: 52px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card); font: 700 18px/22px var(--font-sans)">B</button><button type="button" style=" min-height: 52px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card); font: 700 18px/22px var(--font-sans)">C</button><button type="button" style=" min-height: 52px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card); font: 700 18px/22px var(--font-sans)">D</button><button type="button" aria-pressed="true" style=" min-height: 52px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--primary); color: var(--on-primary); font: 700 18px/22px var(--font-sans)">E</button></div></div>
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 10px 18px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow-card)"><span style="font: 700 17px/24px var(--font-sans)">Mifuko</span><div style="display: flex; align-items: center; gap: 14px">
+      <button type="button" aria-label="Punguza" style="width: 52px; height: 52px; border: 0; border-radius: var(--radius-full); background: var(--card); box-shadow: var(--shadow-card); color: var(--on-surface); font: 700 26px/1 var(--font-sans)">−</button>
+      <span class="tfm-num" style="min-width: 32px; text-align: center; font: 800 30px/36px var(--font-sans)">2</span>
+      <button type="button" aria-label="Ongeza" style="width: 52px; height: 52px; border: 0; border-radius: var(--radius-full); background: var(--primary); color: var(--on-primary); font: 700 26px/1 var(--font-sans)">+</button>
+    </div></div>
+  <label style="display: flex; flex-direction: column; gap: 8px; font: 700 14px/20px var(--font-sans); color: var(--on-surface-variant)">Aliyechukua
+    <select style="min-height: 58px; padding: 0 16px; border: 0; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--outline); background: var(--card); color: var(--on-surface); font: 600 18px/26px var(--font-sans)"><option>Ayub</option><option>Anthony</option><option>Stella &amp; Isaac</option></select>
+  </label>
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; align-items: center">
+    <x-import component-from-global-scope="TeaFarmManager.StatusPill" tone="ok">Ndani ya mpango</x-import>
+    <div style="align-self: stretch"><a href="Main.dc.html" class="tfm tfm-btn tfm-btn--field tfm-btn--filled tfm-btn--block" style="box-sizing: border-box; text-decoration: none"><svg class="tfm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Toa mifuko 2</a></div>
+  </div>
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 16px; height: 68px; box-sizing: border-box; border-radius: 34px; background: var(--nav); display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: var(--shadow-nav)"><a href="Main.dc.html" aria-label="Kuchuma" style="display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 26px; color: var(--on-nav); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"></path><path d="M5 19l7-7"></path></svg></a><a href="WeighIn.dc.html" aria-label="Kupima" style="display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 26px; color: var(--on-nav); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14l-2-10H7z"></path><path d="M9 10a3 3 0 0 1 6 0"></path></svg></a><a href="Store.dc.html" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px; border-radius: 26px; background: var(--accent); color: var(--on-accent); text-decoration: none; font: 800 14px/1 var(--font-sans)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 8l9 4 9-4M12 12v10"></path></svg>Stoo</a><a href="More.dc.html" aria-label="Zaidi" style="display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 26px; color: var(--on-nav); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg></a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>
