@@ -8,10 +8,20 @@ export const KtdaStaffMemberStub = {
 };
 
 /**
- * A fixed, far-past date range so this test's own farm-kg/KTDA-kg series
- * can be asserted on exact numbers without any risk of colliding with
- * other tests' fixtures (which all use "today").
+ * A far-past, but run-unique, date range: KtdaDelivery enforces one row
+ * per day, and this suite's fixtures are never truncated between runs
+ * (same convention as every other integration test here), so a fixed
+ * date range would collide with itself on a rerun. The offset varies by
+ * the current timestamp so each run gets its own 11 consecutive days.
  */
-export const KtdaTestDates = Array.from({ length: 11 }, (_, i) =>
-  `2020-01-${String(i + 1).padStart(2, '0')}`,
-);
+const baseDate = new Date(2000, 0, 1 + (Date.now() % 100000));
+export const KtdaTestDates = Array.from({ length: 11 }, (_, i) => {
+  const d = new Date(baseDate);
+  d.setDate(d.getDate() + i);
+  return d.toISOString().slice(0, 10);
+});
+
+// A day well outside the series above, for the record/correct RBAC tests.
+const rbacDate = new Date(baseDate);
+rbacDate.setDate(rbacDate.getDate() + 30);
+export const KtdaRbacTestDate = rbacDate.toISOString().slice(0, 10);
