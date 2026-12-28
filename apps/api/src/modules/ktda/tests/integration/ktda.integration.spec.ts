@@ -2,7 +2,12 @@ import { IntegrationTestManager } from '../../../../test/integrationTestManager'
 import request from 'supertest-graphql';
 import gql from 'graphql-tag';
 import { Role } from '@farm/shared';
-import { KtdaBlockStub, KtdaStaffMemberStub, KtdaTestDates } from '../stubs/ktda.stub';
+import {
+  KtdaBlockStub,
+  KtdaStaffMemberStub,
+  KtdaTestDates,
+  KtdaRbacTestDate,
+} from '../stubs/ktda.stub';
 
 describe('ktda service', () => {
   const integrationTestManager = new IntegrationTestManager();
@@ -151,12 +156,12 @@ describe('ktda service', () => {
 
   describe('recordKtdaDelivery', () => {
     it('allows a MANAGER to record', async () => {
-      const response = await recordDelivery(managerToken, '2020-02-01', 500);
+      const response = await recordDelivery(managerToken, KtdaRbacTestDate, 500);
       expect(response.errors).toBeUndefined();
     });
 
     it('rejects a second record for the same day', async () => {
-      const response = await recordDelivery(ownerToken, '2020-02-01', 600);
+      const response = await recordDelivery(ownerToken, KtdaRbacTestDate, 600);
       expect(response.errors?.[0]?.message).toContain('already recorded');
     });
   });
@@ -174,7 +179,7 @@ describe('ktda service', () => {
             }
           }
         `)
-        .variables({ date: '2020-02-01', reportedKg: 600, reason: 'test' });
+        .variables({ date: KtdaRbacTestDate, reportedKg: 600, reason: 'test' });
 
       expect(response.errors?.[0]?.extensions?.code).toBe('FORBIDDEN');
     });
@@ -194,7 +199,7 @@ describe('ktda service', () => {
           }
         `)
         .variables({
-          date: '2020-02-01',
+          date: KtdaRbacTestDate,
           reportedKg: 600,
           reason: 'misread the SMS',
         })
