@@ -1,0 +1,2 @@
+# Regenerated from design/tokens.json by `pnpm --filter theme build` — never hand-edit, never commit.
+src/tokens.generated.ts

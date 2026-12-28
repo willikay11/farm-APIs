@@ -4,8 +4,10 @@ A pnpm/Turborepo monorepo. Today it holds:
 
 - `apps/api` — NestJS backend (GraphQL + a few REST auth routes), Postgres via Sequelize, Redis for refresh-token storage.
 - `packages/shared` — framework-free TypeScript shared between the API and any future client: pay-rule math, PIN-strength checks, the `Role` enum.
+- `packages/theme` — design tokens (colors, type, spacing, radius, size, shadow) generated from `design/tokens.json`. See "Design system" below.
+- `design/` — the latest Claude Design export: tokens, one `.dc.html` per screen, component styles. Source of truth for UI, once `apps/mobile` exists.
 
-`apps/mobile`, `packages/theme` and `design/` don't exist yet — don't assume they do.
+`apps/mobile` doesn't exist yet — don't assume it does. There's no consumer of `packages/theme` yet either; it exists only to keep tokens generated and tested ahead of the mobile app.
 
 ## Commands
 
@@ -17,6 +19,16 @@ Run from the repo root unless noted.
 - `pnpm --filter api test` — Nest integration tests; needs a live Postgres + Redis.
 - `pnpm --filter api db:migrate` / `db:migrate:undo` / `db:seed` — schema migrations and the dev-only seeder (creates one OWNER login, phone `0700000000` PIN `2580` — never run this seeder against a real deployment).
 - `pnpm --filter api import:excel "<path to .xlsx>"` — one-time/idempotent import of the historical Google Sheets export (Blocks, Workers, Daily Pickings only; see the script's header comment for what it deliberately skips).
+- `pnpm design:status` — prints the design export's date and canvas/design-system versions from `design/VERSION.json`, so you know what the repo is built against.
+- `pnpm --filter theme build` / `test` — regenerates `packages/theme/src/tokens.generated.ts` from `design/tokens.json`, then compiles / runs the generator's own tests. That generated file is gitignored; never hand-edit it or commit it.
+
+## Design system
+
+- `design/tokens.json` is the one source of truth for colors, type, spacing, radius, size and shadow. `packages/theme` generates typed TS from it (`pnpm --filter theme build`) — never hand-edit a color or size in app code; change it in the design system, re-export, and rebuild.
+- Colors and the two `shadow` tokens are theme-aware (`light`/`dark`); use `colorsForTheme('light' | 'dark')` from `packages/theme` rather than reaching into `colorTokens` directly.
+- Shadow tokens are kept as raw CSS `box-shadow` strings — React Native has no direct equivalent (no multi-layer shadows, Android uses `elevation` instead of `shadowOffset`/`shadowRadius`). Don't invent a lossy conversion; the mobile app will need its own per-platform mapping when it's built.
+- `design/SCREENS.md` maps every `.dc.html` file to the route it becomes in `apps/mobile`. Read the matching screen file before building or changing it, once `apps/mobile` exists.
+- **Refresh workflow:** when the canvas changes, ask Claude in the design chat to "export the latest design for the repo," unzip the export over `design/`, and commit it as `design: sync <date>` — the commit history then shows exactly when the design changed. Run `pnpm design:status` first if you're not sure the repo is current.
 
 ## Database rules
 
@@ -38,4 +50,4 @@ Run from the repo root unless noted.
 
 ## What's deliberately not built yet
 
-Dashboard/reports, M-Pesa B2C payouts, KTDA gap-alert reconciliation, the `Advance` entity and payroll-approval flow, quarterly-target redesign, fertilizer tracking, and the mobile app itself. Don't scaffold these speculatively — ask before adding scope here.
+M-Pesa B2C payouts, quarterly-target redesign, fertilizer tracking, and the mobile app itself (`apps/mobile`). Don't scaffold these speculatively — ask before adding scope here.
