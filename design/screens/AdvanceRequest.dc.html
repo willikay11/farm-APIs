@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<title>Omba advance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tfm-tokens.css">
+<link rel="stylesheet" href="ds/teafarmmanager/components/bundle.css">
+<script src="ds/teafarmmanager/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:var(--primary)}
+h1,h2{letter-spacing:-0.02em}
+.tfm-list{padding:0 16px;border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-card)}
+.tfm-list>*{border-top:1px solid var(--divider)!important;border-bottom:0!important}
+.tfm-list>:first-child{border-top:0!important}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px; background: var(--surface); color: var(--on-surface); font-family: var(--font-sans); display: flex; flex-direction: column; gap: 20px; overflow: hidden">  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px">
+    <div style="display: flex; align-items: center; gap: 12px; min-width: 0"><a href="More.dc.html" aria-label="Rudi" style="display: inline-flex; width: 48px; height: 48px; flex: none; border-radius: var(--radius-full); align-items: center; justify-content: center; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><div><h1 style="margin: 0; font: 800 26px/32px var(--font-sans)">Omba advance</h1></div></div>
+    
+  </div>
+
+  <div style="display: flex; align-items: center; gap: var(--space-4)"><span aria-hidden="true" style="width: 56px; height: 56px; flex: none; border-radius: 19px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font: 800 20px/1 var(--font-sans)">A</span><div><div style="font-size: 22px; line-height: 28px; font-weight: 700">Ayub</div><div style="font-size: 16px; line-height: 24px; color: var(--on-surface-variant)">Mshahara · hana deni</div></div></div>
+  <x-import component-from-global-scope="TeaFarmManager.NumberPad" value="{{value}}" on-change="{{change}}" unit="KES" decimals="{{zero}}" max-digits="{{five}}" label="Kiasi"></x-import>
+  <p class="tfm-num" style="margin: 0; text-align: center; font-size: 16px; line-height: 24px; color: var(--on-surface-variant)">Kiwango cha juu KES 2,200 · italipwa wiki ijayo</p>
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px"><a href="More.dc.html" class="tfm tfm-btn tfm-btn--field tfm-btn--filled tfm-btn--block" style="box-sizing: border-box; text-decoration: none">Tuma ombi kwa mwenye shamba</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { value: '1500' }; }
+  renderVals() { return { yes: true, zero: 0, five: 5, value: this.state.value, change: (n) => this.setState({ value: n }) }; }
+}
+</script>
+</body>
+</html>

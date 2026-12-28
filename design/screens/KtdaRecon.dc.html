@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farm vs KTDA</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tfm-tokens.css">
+<link rel="stylesheet" href="ds/teafarmmanager/components/bundle.css">
+<script src="ds/teafarmmanager/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:var(--primary)}
+h1,h2{letter-spacing:-0.02em}
+.tfm-list{padding:0 16px;border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-card)}
+.tfm-list>*{border-top:1px solid var(--divider)!important;border-bottom:0!important}
+.tfm-list>:first-child{border-top:0!important}
+.kt{border-collapse:separate;border-spacing:0;overflow:clip;background:var(--card);border-radius:20px;box-shadow:var(--shadow-card);padding:4px 14px}.kt th,.kt td{padding:12px 4px;border-bottom:1px solid var(--divider)}.kt tfoot th,.kt tfoot td{border-bottom:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px; background: var(--surface); color: var(--on-surface); font-family: var(--font-sans); display: flex; flex-direction: column; gap: 20px; overflow: hidden">  <div style="display: flex; align-items: center; gap: 12px; min-height: 48px">
+    <a href="Dashboard.dc.html" aria-label="Back" style="display: inline-flex; width: 48px; height: 48px; flex: none; border-radius: var(--radius-full); align-items: center; justify-content: center; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="flex: 1; min-width: 0"><h1 style="margin: 0; font: 800 24px/30px var(--font-sans)">Farm vs KTDA</h1><p style="margin: 0; font: 500 14px/20px var(--font-sans); color: var(--on-surface-variant)">Week 21–26 Dec · normal gap 3–5%</p></div>
+    
+  </div>
+
+  <table class="kt tfm-num" style="width: 100%; font-size: 16px; line-height: 22px">
+    <thead><tr><th scope="col" style="width: 31%; text-align: left; font-size: 13px; font-weight: 700; color: var(--on-surface-variant)">Day</th><th scope="col" style="width: 23%; text-align: right; font-size: 13px; font-weight: 700; color: var(--on-surface-variant)">Farm kg</th><th scope="col" style="width: 23%; text-align: right; font-size: 13px; font-weight: 700; color: var(--on-surface-variant)">KTDA kg</th><th scope="col" style="width: 23%; text-align: right; font-size: 13px; font-weight: 700; color: var(--on-surface-variant)">Gap</th></tr></thead>
+    <tbody><tr><th scope="row" style="text-align: left; font-weight: 400">Mon 21</th><td style="text-align: right">152.0</td><td style="text-align: right">146.7</td><td style="text-align: right; color: var(--on-surface);">3.5%</td></tr><tr><th scope="row" style="text-align: left; font-weight: 400">Tue 22</th><td style="text-align: right">158.5</td><td style="text-align: right">152.9</td><td style="text-align: right; color: var(--on-surface);">3.5%</td></tr><tr><th scope="row" style="text-align: left; font-weight: 400">Wed 23</th><td style="text-align: right">131.0</td><td style="text-align: right">126.4</td><td style="text-align: right; color: var(--on-surface);">3.5%</td></tr><tr><th scope="row" style="text-align: left; font-weight: 400">Thu 24</th><td style="text-align: right">172.5</td><td style="text-align: right">150.1</td><td style="text-align: right; color: var(--status-danger); font-weight: 700;">13.0%</td></tr><tr><th scope="row" style="text-align: left; font-weight: 400">Fri 25</th><td style="text-align: right">139.0</td><td style="text-align: right">134.1</td><td style="text-align: right; color: var(--on-surface);">3.5%</td></tr><tr><th scope="row" style="text-align: left; font-weight: 400">Sat 26</th><td style="text-align: right">143.0</td><td style="text-align: right">138.0</td><td style="text-align: right; color: var(--on-surface);">3.5%</td></tr></tbody>
+    <tfoot><tr><th scope="row" style="text-align: left; font-weight: 700">Week</th><td style="text-align: right; font-weight: 700">896.0</td><td style="text-align: right; font-weight: 700">848.2</td><td style="text-align: right; font-weight: 700">5.3%</td></tr></tfoot>
+  </table>
+  <x-import component-from-global-scope="TeaFarmManager.AlertCard" tone="danger" title="Thu 24: 22.4 kg missing" action-label="View weigh sheet">Gap of 13.0%, well above normal. Check the weigh sheet, bag tags and loading-point footage.</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>

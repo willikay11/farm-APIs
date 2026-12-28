@@ -1,0 +1,579 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T10:36:00Z"
+ },
+ "title": "Tea Farm Manager key screens",
+ "launch": {
+  "view": "canvas",
+  "page": "owner"
+ },
+ "pages": [
+  {
+   "id": "field",
+   "name": "Field app"
+  },
+  {
+   "id": "owner",
+   "name": "Owner app"
+  },
+  {
+   "id": "weighing",
+   "name": "Weighing room (later)"
+  },
+  {
+   "id": "dark",
+   "name": "Dark theme"
+  },
+  {
+   "id": "palettes",
+   "name": "Colour options"
+  }
+ ],
+ "boards": {
+  "SignIn.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ingia \u00b7 PIN sign-in",
+   "page": "field",
+   "is_interactive": true
+  },
+  "Main.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kuchuma leo \u00b7 Today's plucking",
+   "page": "field",
+   "is_interactive": true
+  },
+  "FieldEntry.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Weka kilo \u00b7 Enter kg",
+   "page": "field",
+   "is_interactive": true
+  },
+  "AddWorker.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ongeza kibarua \u00b7 Add day worker",
+   "page": "field",
+   "is_interactive": true
+  },
+  "WeighIn.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Kupima \u00b7 Weigh-in",
+   "page": "field",
+   "is_interactive": true
+  },
+  "Camera.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Piga picha \u00b7 Photo the slip",
+   "page": "field",
+   "is_interactive": true
+  },
+  "Store.dc.html": {
+   "x": 0,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Stoo \u00b7 Fertilizer store",
+   "page": "field",
+   "is_interactive": true
+  },
+  "StockCount.dc.html": {
+   "x": 470,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Hesabu stoo \u00b7 Count the store",
+   "page": "field",
+   "is_interactive": true
+  },
+  "DeliveryIn.dc.html": {
+   "x": 940,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Pokea mbolea \u00b7 Receive delivery",
+   "page": "field",
+   "is_interactive": true
+  },
+  "More.dc.html": {
+   "x": 0,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Zaidi \u00b7 More and sync",
+   "page": "field",
+   "is_interactive": true
+  },
+  "WorkLog.dc.html": {
+   "x": 470,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Kazi ya shamba \u00b7 Work log",
+   "page": "field",
+   "is_interactive": true
+  },
+  "AdvanceRequest.dc.html": {
+   "x": 940,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Omba advance \u00b7 Advance request",
+   "page": "field",
+   "is_interactive": true
+  },
+  "Dashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Dashboard",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "Alerts.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Alerts",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "AdvanceApproval.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Approve an advance",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "Payroll.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Weekly payroll",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "Workers.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Workers",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "WorkerProfile.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Worker profile",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "BlockDetail.dc.html": {
+   "x": 0,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Block detail",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "KtdaRecon.dc.html": {
+   "x": 470,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Farm vs KTDA",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "Forecast.dc.html": {
+   "x": 940,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Forecast",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "Report.dc.html": {
+   "x": 0,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Profit and loss",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "Expenses.dc.html": {
+   "x": 470,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Add an expense",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 940,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "pal1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 \u00b7 Emerald + mint",
+   "page": "palettes"
+  },
+  "pal2.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 \u00b7 Forest + lime",
+   "page": "palettes"
+  },
+  "pal3.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 \u00b7 Teal green + aqua",
+   "page": "palettes"
+  },
+  "pal4.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "4 \u00b7 Deep forest + sage",
+   "page": "palettes"
+  },
+  "pal5.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "5 \u00b7 Light: mint hero + emerald",
+   "page": "palettes"
+  },
+  "pal6.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "6 \u00b7 Dark: night emerald",
+   "page": "palettes"
+  },
+  "DashboardDark.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Today \u00b7 dark theme",
+   "page": "dark",
+   "is_interactive": true
+  },
+  "MainDark.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kuchuma leo \u00b7 dark theme",
+   "page": "dark",
+   "is_interactive": true
+  },
+  "RecordKg.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Record kilos (owner)",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "LiveWeighIns.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Live weigh-ins",
+   "page": "weighing",
+   "is_interactive": true
+  },
+  "WeighDetail.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Check a flagged weigh-in",
+   "page": "weighing",
+   "is_interactive": true
+  },
+  "Bonus.dc.html": {
+   "x": 1410,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Factory bonus by year",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "BonusRecord.dc.html": {
+   "x": 1880,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Record bonus paid",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "PluckPlan.dc.html": {
+   "x": 1410,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Plucking plan",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "OwnerAddWorker.dc.html": {
+   "x": 1410,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Add a worker (owner)",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "BlocksList.dc.html": {
+   "x": 1880,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Blocks",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "AddBlock.dc.html": {
+   "x": 2350,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Add a block",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "UsersList.dc.html": {
+   "x": 2350,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "People and roles",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "AddUser.dc.html": {
+   "x": 2820,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Add a person",
+   "page": "owner",
+   "is_interactive": true
+  },
+  "SetPin.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Weka PIN \u00b7 First sign-in",
+   "page": "field",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "SignIn.dc.html",
+  "Main.dc.html",
+  "FieldEntry.dc.html",
+  "AddWorker.dc.html",
+  "SetPin.dc.html",
+  "WeighIn.dc.html",
+  "Camera.dc.html",
+  "Store.dc.html",
+  "StockCount.dc.html",
+  "DeliveryIn.dc.html",
+  "More.dc.html",
+  "WorkLog.dc.html",
+  "AdvanceRequest.dc.html",
+  "Dashboard.dc.html",
+  "Alerts.dc.html",
+  "AdvanceApproval.dc.html",
+  "Payroll.dc.html",
+  "Workers.dc.html",
+  "WorkerProfile.dc.html",
+  "OwnerAddWorker.dc.html",
+  "BlockDetail.dc.html",
+  "KtdaRecon.dc.html",
+  "Forecast.dc.html",
+  "PluckPlan.dc.html",
+  "BlocksList.dc.html",
+  "AddBlock.dc.html",
+  "Report.dc.html",
+  "Expenses.dc.html",
+  "Settings.dc.html",
+  "RecordKg.dc.html",
+  "Bonus.dc.html",
+  "BonusRecord.dc.html",
+  "UsersList.dc.html",
+  "AddUser.dc.html",
+  "pal1.dc.html",
+  "pal2.dc.html",
+  "pal3.dc.html",
+  "pal4.dc.html",
+  "pal5.dc.html",
+  "pal6.dc.html",
+  "DashboardDark.dc.html",
+  "MainDark.dc.html",
+  "LiveWeighIns.dc.html",
+  "WeighDetail.dc.html"
+ ],
+ "notes": {
+  "field0": {
+   "x": 0,
+   "y": -300,
+   "text": "Kuingia na kuchuma \u00b7 Sign in and plucking",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "field"
+  },
+  "field1": {
+   "x": 0,
+   "y": 964,
+   "text": "Kupima \u00b7 Weigh-in",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "field"
+  },
+  "field2": {
+   "x": 0,
+   "y": 2228,
+   "text": "Stoo \u00b7 Fertilizer store",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "field"
+  },
+  "field3": {
+   "x": 0,
+   "y": 3492,
+   "text": "Zaidi \u00b7 More",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "field"
+  },
+  "owner0": {
+   "x": 0,
+   "y": -300,
+   "text": "Today",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "owner"
+  },
+  "owner1": {
+   "x": 0,
+   "y": 964,
+   "text": "People and pay",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "owner"
+  },
+  "owner2": {
+   "x": 0,
+   "y": 2228,
+   "text": "Farm",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "owner"
+  },
+  "owner3": {
+   "x": 0,
+   "y": 3492,
+   "text": "Money and setup",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "owner"
+  },
+  "palA": {
+   "x": 0,
+   "y": -300,
+   "text": "Colour options \u00b7 greens",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "palettes"
+  },
+  "palB": {
+   "x": 0,
+   "y": 964,
+   "text": "Light and dark takes",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "palettes"
+  },
+  "dark0": {
+   "x": 0,
+   "y": -300,
+   "text": "Night emerald \u00b7 dark theme",
+   "kind": "title1",
+   "maxW": 900,
+   "page": "dark"
+  },
+  "weigh0": {
+   "x": 0,
+   "y": -300,
+   "text": "Weighing room \u00b7 connected scale and camera",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "weighing"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Tea Farm Manager",
+   "namespace": "teafarmmanager",
+   "artifact": "https://claude.ai/artifact/JK9yc7YiiL2Mh3tRCofV5S",
+   "version": "1798371529-cac3",
+   "copiedAt": "2026-12-27T11:39:00Z"
+  }
+ ]
+}

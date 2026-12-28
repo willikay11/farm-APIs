@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stella & Isaac</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tfm-tokens.css">
+<link rel="stylesheet" href="ds/teafarmmanager/components/bundle.css">
+<script src="ds/teafarmmanager/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:var(--primary)}
+h1,h2{letter-spacing:-0.02em}
+.tfm-list{padding:0 16px;border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-card)}
+.tfm-list>*{border-top:1px solid var(--divider)!important;border-bottom:0!important}
+.tfm-list>:first-child{border-top:0!important}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px; background: var(--surface); color: var(--on-surface); font-family: var(--font-sans); display: flex; flex-direction: column; gap: 20px; overflow: hidden">  <div style="display: flex; align-items: center; gap: 12px; min-height: 48px">
+    <a href="Workers.dc.html" aria-label="Back" style="display: inline-flex; width: 48px; height: 48px; flex: none; border-radius: var(--radius-full); align-items: center; justify-content: center; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="flex: 1; min-width: 0"><h1 style="margin: 0; font: 800 24px/30px var(--font-sans)">Stella &amp; Isaac</h1><p style="margin: 0; font: 500 14px/20px var(--font-sans); color: var(--on-surface-variant)">Couple · KES 10,000/month + house</p></div>
+    
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--space-2); padding: 18px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow-card)"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; line-height: 20px; font-weight: 700; color: var(--on-surface-variant)">Quarterly target · Oct–Dec</span><x-import component-from-global-scope="TeaFarmManager.StatusPill" tone="ok">On track</x-import></div>
+    <div style="display: flex; align-items: baseline; gap: var(--space-2)"><span class="tfm-num" style="font-size: 44px; line-height: 52px; font-weight: 800">58</span><span style="font-size: 18px; line-height: 24px; color: var(--on-surface-variant)">kg/day · target 55</span></div>
+    <div style="height: 8px; border-radius: var(--radius-full); background: var(--surface)"><div style="width: 100%; height: 100%; border-radius: var(--radius-full); background: var(--primary)"></div></div>
+    <div class="tfm-num" style="font-size: 15px; line-height: 22px; color: var(--on-surface-variant)">Days worked 64 of 60 needed · no quality issues</div></div>
+  <div class="tfm-list" style="display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; border-top: 1px solid var(--divider); font: 500 16px/24px var(--font-sans)"><span style="color: var(--on-surface-variant)">Block owner of</span><span class="tfm-num" style="">Block A</span></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; border-top: 1px solid var(--divider); font: 500 16px/24px var(--font-sans)"><span style="color: var(--on-surface-variant)">M-Pesa</span><span class="tfm-num" style="">0722 ••• 418</span></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; border-top: 1px solid var(--divider); font: 500 16px/24px var(--font-sans)"><span style="color: var(--on-surface-variant)">Advance balance</span><span class="tfm-num" style=" color: var(--status-danger);">KES 500</span></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; border-top: 1px solid var(--divider); font: 500 16px/24px var(--font-sans)"><span style="color: var(--on-surface-variant)">Paid back</span><span class="tfm-num" style="">Sat 2 Jan</span></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 8px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow-card)"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font: 800 16px/22px var(--font-sans)">Kilos per week</h2><span class="tfm-num" aria-live="polite" style="font: 700 13px/18px var(--font-sans); color: var(--on-surface-variant); text-align: right">{{ c.read }}</span></div><div style="display: flex; flex-wrap: wrap; gap: 14px; font: 600 12px/16px var(--font-sans); color: var(--on-surface-variant)"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 16px; border-top: 1.5px dashed var(--on-surface-variant)"></span>{{ c.avgLabel }}</span></div><div style="position: relative; height: 148px"><sc-for list="{{ c.ticks }}" as="t" hint-placeholder-count="3"><div style="position: absolute; left: 44px; right: 0; top: {{ t.y }}px; border-top: 1px solid var(--divider)"></div><span class="tfm-num" style="position: absolute; left: 0; width: 40px; text-align: right; top: {{ t.ly }}px; font: 600 11px/14px var(--font-sans); color: var(--on-surface-variant)">{{ t.label }}</span></sc-for><div style="position: absolute; left: 44px; right: 0; top: 26px; height: 96px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{ c.bars }}" as="b" hint-placeholder-count="4"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" aria-label="{{ b.aria }}" style="position: relative; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer"><span style="position: absolute; left: 50%; bottom: 0; width: 24px; margin-left: -12px; height: {{ b.h }}px; border-radius: 4px 4px 0 0; background: {{ b.fill }}"></span><span class="tfm-num" style="position: absolute; left: -10px; right: -10px; bottom: {{ b.ly }}px; display: {{ b.disp }}; text-align: center; font: 800 13px/16px var(--font-sans); color: var(--on-surface); z-index: 3">{{ b.v }}</span></button></sc-for></div><div aria-hidden="true" style="position: absolute; left: 44px; right: 0; top: {{ c.avgY }}px; height: 0; border-top: 1.5px dashed var(--on-surface-variant); z-index: 1; pointer-events: none"></div><div style="position: absolute; left: 44px; right: 0; top: 128px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{ c.bars }}" as="b" hint-placeholder-count="4"><span style="text-align: center; font: {{ b.xw }} 12px/16px var(--font-sans); color: {{ b.xc }}">{{ b.l }}</span></sc-for></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 3 }; }
+  mkChart(rows, sel, pick, unit, P) {
+    var max = 0, sum = 0;
+    rows.forEach((r) => { max = Math.max(max, r.v, r.g || 0); sum += r.v; });
+    var pow = Math.pow(10, Math.floor(Math.log10(max / 3))), step = pow;
+    [1, 2, 2.5, 5, 10].some((m) => { step = m * pow; return max / step <= 4; });
+    var top = Math.ceil(max / step) * step, T = 26; P = P || 130;
+    var y = (v) => T + P - v / top * P, fmt = (v) => Math.round(v).toLocaleString('en-US');
+    var ticks = [];
+    for (var v = 0; v <= top + 0.001; v += step) ticks.push({ y: y(v), ly: y(v) - 7, label: fmt(v) });
+    var avg = sum / rows.length;
+    return { read: rows[sel].l + ' · ' + fmt(rows[sel].v) + ' ' + unit + (rows[sel].g ? ' (last year ' + fmt(rows[sel].g) + ')' : ''), ticks: ticks, avgY: y(avg), avgLy: y(avg) - 16, avgLabel: 'Average ' + fmt(avg) + ' ' + unit,
+      bars: rows.map((r, i) => ({ l: r.l, v: fmt(r.v), h: Math.max(2, r.v / top * P), gy: (r.g || 0) / top * P - 1,
+        ly: r.v / top * P + 4, disp: i === sel ? 'block' : 'none', on: i === sel ? 'true' : 'false',
+        fill: i === sel ? 'var(--primary)' : 'color-mix(in srgb, var(--primary) 45%, var(--card))',
+        xw: i === sel ? '800' : '600', xc: i === sel ? 'var(--on-surface)' : 'var(--on-surface-variant)',
+        aria: r.l + ' ' + fmt(r.v) + ' ' + unit + (r.g ? ', last year ' + fmt(r.g) : ''), pick: () => pick(i) })) };
+  }
+  renderVals() { return { yes: true, c: this.mkChart([{ l: '30 Nov', v: 288 }, { l: '7 Dec', v: 301 }, { l: '14 Dec', v: 296 }, { l: '21 Dec', v: 312 }], this.state.sel, (i) => this.setState({ sel: i }), 'kg', 96) }; }
+}
+</script>
+</body>
+</html>

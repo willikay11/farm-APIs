@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<title>Weka kilo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tfm-tokens.css">
+<link rel="stylesheet" href="ds/teafarmmanager/components/bundle.css">
+<script src="ds/teafarmmanager/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:var(--primary)}
+h1,h2{letter-spacing:-0.02em}
+.tfm-list{padding:0 16px;border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-card)}
+.tfm-list>*{border-top:1px solid var(--divider)!important;border-bottom:0!important}
+.tfm-list>:first-child{border-top:0!important}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px 20px 20px; background: var(--surface); color: var(--on-surface); font-family: var(--font-sans); display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px">
+    <a href="Main.dc.html" aria-label="Rudi" style="display: inline-flex; width: 48px; height: 48px; flex: none; border-radius: var(--radius-full); align-items: center; justify-content: center; background: var(--card); color: var(--on-surface); box-shadow: var(--shadow-card)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font: 800 13px/1 var(--font-sans)">A</span><span style="font: 800 17px/22px var(--font-sans)">Anthony · E1</span></div>
+    <span style="width: 48px"></span>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 0 8px">
+    <div style="display: flex; align-items: baseline; gap: 6px"><span class="tfm-num" style="font: 800 88px/88px var(--font-sans); letter-spacing: -0.04em">{{value}}</span><span style="font: 700 24px/1 var(--font-sans); color: var(--on-surface-variant)">kg</span></div>
+    <span class="tfm-num" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--ok-container); color: var(--on-ok-container); font: 700 15px/20px var(--font-sans)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Ziada {{excess}} kg · KES {{pay}}</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow-card)">
+    <div style="display: flex; justify-content: space-between; font: 700 14px/20px var(--font-sans); color: var(--on-surface-variant)"><span>Lengo la leo 16 kg</span><span class="tfm-num" style="color: var(--on-surface)">{{pct}}</span></div>
+    <div style="height: 8px; border-radius: 4px; background: var(--primary-container)"><div style="width: {{bar}}; height: 100%; border-radius: 4px; background: var(--primary)"></div></div>
+  </div>
+  <div class="tfm" style="margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><button type="button" onClick="{{k1}}" class="tfm-key" style="height: 68px">1</button><button type="button" onClick="{{k2}}" class="tfm-key" style="height: 68px">2</button><button type="button" onClick="{{k3}}" class="tfm-key" style="height: 68px">3</button><button type="button" onClick="{{k4}}" class="tfm-key" style="height: 68px">4</button><button type="button" onClick="{{k5}}" class="tfm-key" style="height: 68px">5</button><button type="button" onClick="{{k6}}" class="tfm-key" style="height: 68px">6</button><button type="button" onClick="{{k7}}" class="tfm-key" style="height: 68px">7</button><button type="button" onClick="{{k8}}" class="tfm-key" style="height: 68px">8</button><button type="button" onClick="{{k9}}" class="tfm-key" style="height: 68px">9</button><button type="button" onClick="{{kd}}" class="tfm-key" style="height: 68px">.</button><button type="button" onClick="{{k0}}" class="tfm-key" style="height: 68px">0</button><button type="button" aria-label="Futa" onClick="{{kb}}" class="tfm-key" style="height: 68px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"></path><path d="M12 9l6 6M18 9l-6 6"></path></svg></button></div>
+  <a href="Main.dc.html" class="tfm tfm-btn tfm-btn--field tfm-btn--filled tfm-btn--block" style="box-sizing: border-box; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Hifadhi</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { v: '42.5', saved: false }; }
+  press(k) {
+    var v = this.state.v;
+    if (k === 'b') v = v.slice(0, -1);
+    else if (k === 'd') { if (v.indexOf('.') < 0) v = (v || '0') + '.'; }
+    else { var d = v.split('.')[1]; if (d != null && d.length >= 1) return; if (v.replace('.', '').length >= 4) return; v = v === '0' ? k : v + k; }
+    this.setState({ v: v, saved: false });
+  }
+  renderVals() {
+    var n = parseFloat(this.state.v) || 0, ex = Math.max(0, n - 16), out = {};
+    ['1','2','3','4','5','6','7','8','9','0'].forEach((k) => { out['k' + k] = () => this.press(k); });
+    out.kb = () => this.press('b'); out.kd = () => this.press('d');
+    out.value = this.state.v || '0'; out.excess = ex.toFixed(1); out.pay = (ex * 13).toFixed(2);
+    out.pct = n >= 16 ? 'Imefikiwa' : Math.round(n / 16 * 100) + '%';
+    out.bar = Math.min(100, n / 16 * 100) + '%';
+    out.save = () => this.setState({ saved: true });
+    out.saveLabel = this.state.saved ? 'Imehifadhiwa' : 'Hifadhi';
+    return out;
+  }
+}
+</script>
+</body>
+</html>
