@@ -14,6 +14,8 @@ import { Payout } from '../staff/entities/payout.entity';
 import { Target } from '../target/entities/target.entity';
 import { calculatePluckingPay } from '@farm/shared';
 import { correctRecord } from '../../core/correct-record';
+import { Advance } from '../advance/entities/advance.entity';
+import { AdvanceStatusEnum } from '../advance/enum';
 
 @Injectable()
 export class TransactionService {
@@ -34,6 +36,9 @@ export class TransactionService {
 
     @InjectModel(Block)
     private readonly blockRepository: typeof Block,
+
+    @InjectModel(Advance)
+    private readonly advanceRepository: typeof Advance,
   ) {}
 
   async create(transaction: CreateTransaction) {
@@ -271,23 +276,91 @@ export class TransactionService {
       if (!transactions.length)
         return new BadRequestException(`No Transactions selected`);
 
-      const expenses = transactions?.map((transaction) => {
-        const payout = transaction?.staffMember?.payout?.[0];
-        const totalPayable = calculatePluckingPay({
-          kgTenths: transaction?.amount,
-          freeKgTenths: payout?.huddleRate ?? 0,
-          ratePerKg: payout?.amountPerKg,
-        });
-        return {
-          type: 'LEAF_PAYMENT',
-          date: data.date,
-          payoutMethod: data.payoutMethod,
-          payoutIdentity: 'M-Pesa',
-          transactionId: transaction?.id,
-          amount: totalPayable,
-          staffMemberId: transaction?.staffMemberId,
-        };
+      // Outstanding (APPROVED, not yet fully REPAID) advances for the
+      // workers in this batch, oldest first — README: "advances deducted"
+      // at payroll time.
+      const staffMemberIds = [
+        ...new Set(transactions.map((transaction) => transaction.staffMemberId)),
+      ];
+      const outstandingAdvances = await this.advanceRepository.findAll({
+        where: {
+          staffMemberId: staffMemberIds,
+          status: AdvanceStatusEnum.APPROVED,
+        },
+        order: [['createdAt', 'ASC']],
       });
+      const advancesByStaffMember = new Map<string, Advance[]>();
+      for (const advance of outstandingAdvances) {
+        const list = advancesByStaffMember.get(advance.staffMemberId) ?? [];
+        list.push(advance);
+        advancesByStaffMember.set(advance.staffMemberId, list);
+      }
+
+      // Group this batch's transactions by worker, preserving order, so a
+      // worker's outstanding advance balance is deducted across however
+      // many of their transactions are being checked out together.
+      const transactionsByStaffMember = new Map<string, Transaction[]>();
+      for (const transaction of transactions) {
+        const list =
+          transactionsByStaffMember.get(transaction.staffMemberId) ?? [];
+        list.push(transaction);
+        transactionsByStaffMember.set(transaction.staffMemberId, list);
+      }
+
+      const expenses: Record<string, unknown>[] = [];
+      const advancesToSave: Advance[] = [];
+
+      for (const [
+        staffMemberId,
+        staffTransactions,
+      ] of transactionsByStaffMember) {
+        const advances = advancesByStaffMember.get(staffMemberId) ?? [];
+        const totalOutstanding = advances.reduce(
+          (total, advance) => total + advance.outstandingBalance,
+          0,
+        );
+        let remainingDeduction = totalOutstanding;
+
+        for (const transaction of staffTransactions) {
+          const payout = transaction?.staffMember?.payout?.[0];
+          const totalPayable = calculatePluckingPay({
+            kgTenths: transaction?.amount,
+            freeKgTenths: payout?.huddleRate ?? 0,
+            ratePerKg: payout?.amountPerKg,
+          });
+
+          const deductionForThisTransaction = Math.min(
+            remainingDeduction,
+            totalPayable,
+          );
+          remainingDeduction -= deductionForThisTransaction;
+
+          expenses.push({
+            type: 'LEAF_PAYMENT',
+            date: data.date,
+            payoutMethod: data.payoutMethod,
+            payoutIdentity: 'M-Pesa',
+            transactionId: transaction?.id,
+            amount: totalPayable - deductionForThisTransaction,
+            staffMemberId: transaction?.staffMemberId,
+          });
+        }
+
+        // Apply the amount actually deducted to this worker's advances,
+        // oldest first.
+        let totalDeducted = totalOutstanding - remainingDeduction;
+        for (const advance of advances) {
+          if (totalDeducted <= 0) break;
+
+          const reduceBy = Math.min(advance.outstandingBalance, totalDeducted);
+          advance.outstandingBalance -= reduceBy;
+          totalDeducted -= reduceBy;
+          if (advance.outstandingBalance === 0) {
+            advance.status = AdvanceStatusEnum.REPAID;
+          }
+          advancesToSave.push(advance);
+        }
+      }
 
       const transactionStatuses = transactions?.map((transaction) => ({
         transactionId: transaction?.id,
@@ -300,6 +373,10 @@ export class TransactionService {
         await this.transactionStatusRepository.bulkCreate(transactionStatuses, {
           transaction: t,
         });
+
+        for (const advance of advancesToSave) {
+          await advance.save({ transaction: t });
+        }
       });
 
       return 'Checkout successful';

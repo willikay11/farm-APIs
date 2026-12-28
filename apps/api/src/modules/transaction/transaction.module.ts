@@ -8,6 +8,7 @@ import { Expense } from '../expense/entities/expense.entity';
 import { StaffMember } from '../staff/entities/staff.entity';
 import { AuthModule } from '../auth/auth.module';
 import { Block } from '../block/entities/block.entity';
+import { Advance } from '../advance/entities/advance.entity';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { Block } from '../block/entities/block.entity';
       Expense,
       StaffMember,
       Block,
+      Advance,
     ]),
     AuthModule,
   ],
