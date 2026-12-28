@@ -5,6 +5,7 @@ import { User } from '../../src/modules/user/entities/user.entity';
 import * as jwt from 'jsonwebtoken';
 import { Sequelize } from 'sequelize-typescript';
 import { Role } from '@farm/shared';
+import { FarmSettings } from '../modules/settings/entities/farmSettings.entity';
 
 export class IntegrationTestManager {
   public httpServer: any;
@@ -40,6 +41,14 @@ export class IntegrationTestManager {
         },
       }).then(([user]) => user);
     }
+
+    // 👇 sequelize.sync() creates the table but, unlike the real
+    // migration (20261228000001-create-advances-and-farm-settings.js),
+    // doesn't seed the one FarmSettings row every environment needs.
+    const existingSettings = await FarmSettings.findOne();
+    if (!existingSettings) {
+      await FarmSettings.create({ advanceCapPercent: 30 });
+    }
   }
 
   async afterAll() {
@@ -55,6 +64,21 @@ export class IntegrationTestManager {
       phoneNumber: this.testUser.phoneNumber,
       sub: this.testUser.id,
       role: this.testUser.role,
+    };
+    return jwt.sign(payload, this.jwtSecret, { expiresIn: '1h' });
+  }
+
+  /** Creates (or reuses) a real User row with the given role, and returns a signed token for it. */
+  async createAndLoginAs(role: Role, phoneNumber: string): Promise<string> {
+    const [user] = await User.findOrCreate({
+      where: { phoneNumber },
+      defaults: { name: `Test ${role}`, role },
+    });
+
+    const payload = {
+      phoneNumber: user.phoneNumber,
+      sub: user.id,
+      role: user.role,
     };
     return jwt.sign(payload, this.jwtSecret, { expiresIn: '1h' });
   }

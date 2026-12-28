@@ -7,8 +7,12 @@ import { Block } from '../block/entities/block.entity';
 import { StaffMember } from '../staff/entities/staff.entity';
 import { Expense } from '../expense/entities/expense.entity';
 import { DashboardGroupBy } from './dashboard.model';
+import { ADVANCE_PAYMENT } from '../advance/advance.service';
 
 const LEAF_PAYMENT = 'LEAF_PAYMENT';
+// Both are money paid to a worker, not a general business expense — see
+// checkout() (LEAF_PAYMENT) and AdvanceService.approve() (ADVANCE_PAYMENT).
+const PAYOUT_EXPENSE_TYPES = [LEAF_PAYMENT, ADVANCE_PAYMENT];
 
 function formatPeriod(date: Date | string, groupBy: DashboardGroupBy): string {
   switch (groupBy) {
@@ -100,7 +104,7 @@ export class DashboardService {
   ) {
     const payouts = await this.expenseRepository.findAll({
       where: {
-        type: LEAF_PAYMENT,
+        type: PAYOUT_EXPENSE_TYPES,
         date: {
           [Op.between]: [new Date(startDate), new Date(endDate)],
         },
@@ -153,7 +157,7 @@ export class DashboardService {
   ) {
     const expenses = await this.expenseRepository.findAll({
       where: {
-        type: { [Op.ne]: LEAF_PAYMENT },
+        type: { [Op.notIn]: PAYOUT_EXPENSE_TYPES },
         date: {
           [Op.between]: [new Date(startDate), new Date(endDate)],
         },

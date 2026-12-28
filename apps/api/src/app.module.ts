@@ -15,6 +15,8 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UserModule } from './modules/user/user.module';
 import { RedisModule } from './modules/redis/redis.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { SettingsModule } from './modules/settings/settings.module';
+import { AdvanceModule } from './modules/advance/advance.module';
 
 @Module({
   imports: [
@@ -50,6 +52,8 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
     UserModule,
     RedisModule,
     DashboardModule,
+    SettingsModule,
+    AdvanceModule,
   ],
   controllers: [AppController],
   providers: [AppService],
