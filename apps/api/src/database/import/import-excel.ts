@@ -18,6 +18,11 @@
  * Safe to re-run: each imported Transaction gets an externalRef
  * (xlsx:<file>:Daily Pickings:<row>) and is skipped if that ref already
  * exists.
+ *
+ * Only run this against a .xlsx you trust. The `xlsx` package has open
+ * ReDoS and prototype-pollution advisories with no upstream fix; this
+ * script is a manual, local, owner-run tool and never parses a file from
+ * an untrusted source or the network, but don't point it at one either.
  */
 import 'dotenv/config';
 import * as path from 'path';
